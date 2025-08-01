@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de la Novia, Mi Amor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 25%, #ffd1dc 50%, #ffb6c1 75%, #ffc0cb 100%);
+            color: #5a4a5a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Efectos de pétalos flotantes */
+        .floating-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .petal {
+            position: absolute;
+            color: #ffb6c1;
+            font-size: 25px;
+            animation: floatDown 12s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatDown {
+            0% {
+                opacity: 1;
+                transform: translateY(-100px) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Hero Section - Día de la Novia */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.4), rgba(255, 192, 203, 0.6));
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '👰‍♀️';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: 10%;
+            left: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '💍';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            bottom: 10%;
+            right: 10%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 2rem;
+            color: #d63384;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #8b5a6b;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Secciones principales */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #d63384;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff69b4, #ff1493, #ffb6c1);
+            margin: 25px auto;
+            border-radius: 2px;
+        }
+
+        /* Por qué eres la novia perfecta */
+        .perfect-bride-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .bride-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(214, 51, 132, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .bride-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #ffb6c1);
+            z-index: -1;
+            margin: -2px;
+            border-radius: 25px;
+        }
+
+        .bride-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(214, 51, 132, 0.25);
+        }
+
+        .bride-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 25px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .bride-card h3 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .bride-card p {
+            color: #8b5a6b;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Galería de fotos especiales */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .photo-frame {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 12px 35px rgba(214, 51, 132, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .photo-frame:hover::before {
+            opacity: 1;
+            animation: shimmer 1.5s ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(214, 51, 132, 0.2);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ff69b4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .photo-placeholder::after {
+            content: 'Tu foto aquí 💕';
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            color: #8b5a6b;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        /* Estilos para fotos reales */
+        .real-photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.15);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .real-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-vertical {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.15);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-vertical:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-caption {
+            text-align: center;
+        }
+
+        .photo-caption h3 {
+            color: #d63384;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .photo-caption p {
+            color: #8b5a6b;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Modal/Lightbox para fotos en pantalla completa */
+        .photo-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .photo-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            background: rgba(255, 105, 180, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 105, 180, 1);
+            transform: scale(1.1);
+        }
+
+        .modal-caption {
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        /* Mensaje especial del día */
+        .special-message {
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #d63384);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-message::before {
+            content: '💖';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .special-message h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .special-message p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .special-date {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Promesas de amor */
+        .promises-section {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.2), rgba(255, 192, 203, 0.3));
+        }
+
+        .promises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .promise-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff69b4, #ff1493, #ffb6c1);
+        }
+
+        .promise-number {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 25px;
+        }
+
+        .promise-card h3 {
+            color: #d63384;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .promise-card p {
+            color: #8b5a6b;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .perfect-bride-grid,
+            .photo-gallery,
+            .promises-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .bride-card,
+            .photo-frame,
+            .promise-card {
+                padding: 25px;
+            }
+            
+            .special-message h2 {
+                font-size: 2.2rem;
+            }
+            
+            .special-message p {
+                font-size: 1.1rem;
+            }
+
+            .close-modal {
+                top: -40px;
+                font-size: 30px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .modal-caption {
+                font-size: 1rem;
+            }
+        }
+
+        /* Animaciones de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-petals" id="petals"></div>
+
+    <!-- Modal para fotos en pantalla completa -->
+    <div id="photoModal" class="photo-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImage" class="modal-image" src="/placeholder.svg" alt="">
+            <div id="modalCaption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>¡Feliz Día de la Novia!</h1>
+                <p class="subtitle">Para la mujer más hermosa del mundo</p>
+                <p>Hoy es tu día mi amor y vengo a recordarte lo increíble mujer que eres. Eres mi novia perfecta, eres mi amor, mi vida y en simples palabras mi universo. 💕</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por qué eres la novia perfecta -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Por Qué Eres Mi Novia Perfecta</h2>
+            <div class="perfect-bride-grid">
+                <div class="bride-card fade-in">
+                    <div class="bride-icon">😍</div>
+                    <h3>Tu Sonrisa</h3>
+                    <p>Tu sonrisa me encanta, me alegras bastante cuando te veo sonreir no lo sé. Por qué cuando te veo sonrerir y ser feliz yo automaticamente estoy igual.</p>
+                </div>
+                <div class="bride-card fade-in">
+                    <div class="bride-icon">💖</div>
+                    <h3>Tus ojitos</h3>
+                    <p>Tienes unos ojos que cada que los veo me encantan más aunque a ti no te gusten y te los quieras operar (si me acuerdo de eso) me encantan cuando me miras con esos ojos hermosos que tienes</p>
+                </div>
+                <div class="bride-card fade-in">
+                    <div class="bride-icon">✨</div>
+                    <h3>Tu Personalidad</h3>
+                    <p>Eres divertida, inteligente, cariñosa y única. Cada conversación contigo es un regalo, cada risa compartida un tesoro.</p>
+                </div>
+                <div class="bride-card fade-in">
+                    <div class="bride-icon">🌟</div>
+                    <h3>Tu Belleza</h3>
+                    <p>Eres hermosa por dentro y por fuera, aunque digas que no es más que la verdad eres la mujer más hermosa que vieron mis ojitos a tu lado no existe mujer mas hermosa que tu.</p>
+                </div>
+                <div class="bride-card fade-in">
+                    <div class="bride-icon">💕</div>
+                    <h3>Tu risa</h3>
+                    <p>Esa risita que tienes como me encanta por qué es tu risa verdadera y me gusta mucho cuando te ries asi por que siento que de verdad te gusta lo que te digo.</p>
+                </div>
+                <div class="bride-card fade-in">
+                    <div class="bride-icon">🦋</div>
+                    <h3>Nuestro Futuro</h3>
+                    <p>Cada día sueño con nuestro futuro juntos. Eres la mujer con la que quiero compartir todos mis mañanas y todas mis noches.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de momentos especiales -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Momentos Más Hermosos</h2>
+            <div class="photo-gallery">
+                <div class="photo-frame fade-in">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-UKWsbWbxmgSyAmt001cHev7w0GVg40.png" alt="Nuestra primera foto juntos" class="real-photo" onclick="openModal(this, 'Nuestra Primera Foto', 'Esta fue la primerita fotito que tengo contigo. Ese momento donde todo comenzó, con nuestras sonrisas genuinas y esa felicidad que se ve en nuestros rostros.')">
+                    <div class="photo-caption">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="photo-frame fade-in">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fELpKEdZWvsiEUqHe9HLvBkQdyQ8py.png" alt="Momento feliz juntos" class="real-photo" onclick="openModal(this, 'Momentos de Felicidad', 'Esos momentos donde somos completamente nosotros mismos, felices y enamorados, celebrando la vida juntos.')">
+                    <div class="photo-caption">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="photo-frame fade-in">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-Gvy7V1YAmcdS248sQ5ADB1JOWPKyGH.png" alt="Tu hermosa sonrisa" class="photo-vertical" onclick="openModal(this, 'Tu Sonrisa Perfecta', 'Esta foto captura perfectamente esa sonrisa tuya que tanto me enamora. Eres hermosa y tu alegría es contagiosa.')">
+                    <div class="photo-caption">
+                        <h3></h3>
+                        <p>Como me encanta esa foto</p>
+                    </div>
+                </div>
+                <div class="photo-frame fade-in">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-gOArtkuEoUUUSRF3KB1IhxegBkfe7M.png" alt="Juntos y felices" class="real-photo" onclick="openModal(this, 'Nuestro Amor', 'Un momento íntimo y especial que muestra lo cómodos y felices que somos juntos. Así quiero estar contigo siempre.')">
+                    <div class="photo-caption">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="photo-frame fade-in">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ZtgY8ylITRenq6YbprLb37wKRLuggE.png" alt="Momento tierno juntos" class="real-photo" onclick="openModal(this, 'Nuestro Momento Más Tierno', 'Esta foto captura la ternura y el amor puro que sentimos el uno por el otro. Esos abrazos que lo dicen todo sin necesidad de palabras.')">
+                    <div class="photo-caption">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mensaje especial del día -->
+    <section class="special-message">
+        <div class="container">
+            <h2>En Este Día Tan Especial</h2>
+            <p>
+                Hoy, en el Día de la Novia, quiero que sepas que eres todo lo que siempre soñé y más. 
+                Eres mi compañera perfecta y mi gran amor. Cada día a tu lado es un regalo, 
+                y no puedo imaginar mi vida sin ti.
+            </p>
+            <p>
+                Te amo con todo mi corazón, hoy y siempre. 💕
+            </p>
+            <div class="special-date">💖 Te amo 💖</div>
+        </div>
+    </section>
+
+    <!-- Promesas de amor -->
+    <section class="section promises-section">
+        <div class="container">
+            <h2 class="section-title">Mis Promesas Para Ti</h2>
+            <div class="promises-grid">
+                <div class="promise-card fade-in">
+                    <div class="promise-number">1</div>
+                    <h3>Amarte Siempre</h3>
+                    <p>Prometo amarte cada día más que el anterior, en las buenas y en las malas, por toda la eternidad.</p>
+                </div>
+                <div class="promise-card fade-in">
+                    <div class="promise-number">2</div>
+                    <h3>Hacerte Feliz</h3>
+                    <p>Prometo hacer todo lo posible para verte sonreír todos los días y ser la razón de tu felicidad.</p>
+                </div>
+                <div class="promise-card fade-in">
+                    <div class="promise-number">3</div>
+                    <h3>Estar Contigo</h3>
+                    <p>Prometo estar a tu lado en cada aventura, en cada sueño, en cada momento importante de nuestras vidas.</p>
+                </div>
+                <div class="promise-card fade-in">
+                    <div class="promise-number">4</div>
+                    <h3>Cuidarte</h3>
+                    <p>Prometo cuidarte, protegerte y ser tu refugio seguro cuando el mundo se sienta demasiado pesado.</p>
+                </div>
+                <div class="promise-card fade-in">
+                    <div class="promise-number">5</div>
+                    <h3>Crecer Juntos</h3>
+                    <p>Prometo crecer contigo, aprender de ti y construir juntos el futuro más hermoso que podamos imaginar.</p>
+                </div>
+                <div class="promise-card fade-in">
+                    <div class="promise-number">6</div>
+                    <h3>Celebrarte</h3>
+                    <p>Prometo celebrar cada logro tuyo, cada día especial, y recordarte siempre lo increíble que eres.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Crear pétalos flotantes
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            const petals = ['🌸', '🌺', '🌹', '💐', '🌷'];
+            petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            petal.style.animationDelay = Math.random() * 3 + 's';
+            
+            document.getElementById('petals').appendChild(petal);
+            
+            setTimeout(() => {
+                petal.remove();
+            }, 12000);
+        }
+
+        // Crear pétalos cada cierto tiempo
+        setInterval(createPetal, 2000);
+
+        // Funciones para el modal de fotos
+        function openModal(img, title, description) {
+            const modal = document.getElementById('photoModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            modal.classList.add('active');
+            modalImg.src = img.src;
+            modalCaption.innerHTML = `<h3>${title}</h3><p>${description}</p>`;
+            
+            // Prevenir scroll del body cuando el modal está abierto
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('active');
+            
+            // Restaurar scroll del body
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer click fuera de la imagen
+        document.getElementById('photoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Cerrar modal con la tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Animaciones de entrada
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a elementos
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Efecto de escritura en el título
+        const title = document.querySelector('.hero h1');
+        const originalText = title.textContent;
+        title.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        setTimeout(typeWriter, 1000);
+    </script>
+</body>
+</html>
